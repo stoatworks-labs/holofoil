@@ -88,7 +88,7 @@ Read `AGENTS.md` before changing the optics, the colour table, the lamp's covari
 
 ## Not done yet
 
-- On macOS Resolume Arena 7.29 has only driven it through its REST API: loaded, every preset listed and recalled, a still of each. Never watched moving. On Windows the fleet's Arena gate passed v0.1.0 on Arena 7.27.1 (plugin-bench, `arena/expect/holofoil.json`); v0.1.1 on Windows: WINDOWS_PENDING.
+- On macOS Resolume Arena 7.29 has only driven it through its REST API: loaded, every preset listed and recalled, a still of each. Never watched moving. On Windows the fleet's Arena gate passed v0.1.0 on Arena 7.27.1 (plugin-bench, `arena/expect/holofoil.json`); v0.1.1 on Windows: Arena 7.27.1 on win-lab (Mesa llvmpipe) loaded it with every control as declared and listed and recalled all 6 presets exactly; the gate passed 9 checks and failed none (1 skipped).
 
 ## Browser demo
 

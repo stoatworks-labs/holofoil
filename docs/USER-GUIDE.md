@@ -34,7 +34,7 @@ shows the default motion on four of them.*
 > On macOS, **Resolume Arena 7.29** has loaded it and, through Arena's REST API, listed and
 > recalled every preset in its own menu exactly and drawn each as a still on a test picture.
 > Nobody has watched it moving in Arena yet.
-> v0.1.1 on Windows: WINDOWS_PENDING.
+> v0.1.1 on Windows: Arena 7.27.1 on win-lab (Mesa llvmpipe) loaded it with every control as declared and listed and recalled all 6 presets exactly; the gate passed 9 checks and failed none (1 skipped).
 > On Windows v0.1.0 **has been in Resolume**: the release workflow's own build, in Resolume Arena
 > 7.27.1 on a test machine with no GPU (software rendering), twice. It registers, all 36 of its
 > parameters arrive as declared, it renders, Arena's log stays clean, and every control that can act

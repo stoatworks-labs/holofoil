@@ -6,7 +6,7 @@
 > - **Areas and passthrough:** a reverse holo is the exact complement of a holo. At zero Mix the clip comes through bit for bit.
 > - **The checks can fail:** 18 negative controls and 29 one-character mutants show it.
 >
-> On macOS, **Resolume Arena 7.29** has loaded it and, through Arena's REST API, listed and recalled every preset in its own menu and drawn each as a still; nobody has watched it move there. On Windows v0.1.0 was loaded into **Resolume Arena 7.27.1**, and every control that can act on a still picture changed Arena's picture; v0.1.1 on Windows: WINDOWS_PENDING. Full details are under [Status](#status).
+> On macOS, **Resolume Arena 7.29** has loaded it and, through Arena's REST API, listed and recalled every preset in its own menu and drawn each as a still; nobody has watched it move there. On Windows v0.1.0 was loaded into **Resolume Arena 7.27.1**, and every control that can act on a still picture changed Arena's picture; v0.1.1 on Windows: Arena 7.27.1 on win-lab (Mesa llvmpipe) loaded it with every control as declared and listed and recalled all 6 presets exactly; the gate passed 9 checks and failed none (1 skipped). Full details are under [Status](#status).
 
 Trading-card foil, as an FFGL effect for [Resolume](https://resolume.com) Arena and Avenue. Put the foil in the art window (a holo), around it (a reverse holo) or over the whole card. Emboss it plain, crosshatched, with discs, in shards or as glitter. Then tip the card under a lamp. The colour comes from a diffraction grating: each wavelength leaves the foil at its own angle, so the rainbow sweeps as the card moves.
 
@@ -202,7 +202,7 @@ The harness's reference never uses the plugin's table, its spectral lines or its
 
 ### In Resolume, on Windows
 
-v0.1.1 on Windows: WINDOWS_PENDING.
+v0.1.1 on Windows: Arena 7.27.1 on win-lab (Mesa llvmpipe) loaded it with every control as declared and listed and recalled all 6 presets exactly; the gate passed 9 checks and failed none (1 skipped).
 
 For v0.1.0, the fleet's Arena gate ran the release workflow's own Windows build in **Resolume Arena 7.27.1** on win-lab, a test machine with no GPU (Mesa's software renderer), twice. Both runs: **9 passed, 0 failed, 1 skipped**.
 

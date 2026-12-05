@@ -150,7 +150,7 @@ The first three were real defects, and each has a check that fails on v0.1.0's c
 - a stand-in host (oxbow) loads it, reads 36 parameters and renders 120 frames
 - on macOS, Resolume Arena 7.29 loads v0.1.1 and, through its REST API, lists and recalls every Arena preset exactly; each was drawn there as a still on a test picture (never watched moving)
 - the compiled-in preset XML matches `presets/arena.json` (verify.sh's "Arena presets" step)
-- v0.1.1 on Windows: WINDOWS_PENDING
+- v0.1.1 on Windows: Arena 7.27.1 on win-lab (Mesa llvmpipe) loaded it with every control as declared and listed and recalled all 6 presets exactly; the gate passed 9 checks and failed none (1 skipped)
 - on Windows, v0.1.0 in Resolume Arena 7.27.1 (win-lab, software rendering): it loads the release workflow's DLL, reads all 36 parameters as declared, renders with a clean log, and every control that can act on a still changes its picture (plugin-bench's `arena/expect/holofoil.json`, twice: 9 passed, 0 failed, 1 skipped)
 
 **Assumed, not measured:**
@@ -281,7 +281,7 @@ not run it):
 
 ## Not done
 
-- **In Resolume on macOS, only through Arena's REST API** (Arena 7.29: loaded, presets listed, recalled and drawn as stills). On Windows, v0.1.0 on software rendering (win-lab); v0.1.1 on Windows: WINDOWS_PENDING.
+- **In Resolume on macOS, only through Arena's REST API** (Arena 7.29: loaded, presets listed, recalled and drawn as stills). On Windows, v0.1.0 on software rendering (win-lab); v0.1.1 on Windows: Arena 7.27.1 on win-lab (Mesa llvmpipe) loaded it with every control as declared and listed and recalled all 6 presets exactly; the gate passed 9 checks and failed none (1 skipped).
 - **Six Arena presets, not the whole finish table.** The browser demo's Presets menu is still the page's own, built from the README's finishes.
 - **Not modelled:**
   - thin-film iridescence
