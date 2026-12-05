@@ -1,0 +1,235 @@
+{
+  "SW Holofoil": {
+    "uid": "HF01",
+    "kind": "effect",
+    "harvested_from": "Arena 7.29.0",
+    "params": [
+      {
+        "name": "Opacity",
+        "type": "kept"
+      },
+      {
+        "name": "Foil Area",
+        "type": "choice",
+        "options": [
+          "Art Window",
+          "Around Art",
+          "Whole Card",
+          "Bright Ink",
+          "Dark Ink",
+          "Clip Alpha"
+        ],
+        "default": "Art Window",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Pattern",
+        "type": "choice",
+        "options": [
+          "Rainbow",
+          "Crosshatch",
+          "Cosmos",
+          "Cracked Ice",
+          "Sparkle"
+        ],
+        "default": "Rainbow",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Tilt X",
+        "type": "kept"
+      },
+      {
+        "name": "Tilt Y",
+        "type": "kept"
+      },
+      {
+        "name": "Motion",
+        "type": "choice",
+        "options": [
+          "Hold",
+          "Tip",
+          "Swing",
+          "Circle",
+          "Lamp Orbit"
+        ],
+        "default": "Tip",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "default_value": 1.0
+      },
+      {
+        "name": "Motion Depth",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.30000001192092896
+      },
+      {
+        "name": "Motion Rate",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.4345879852771759
+      },
+      {
+        "name": "Motion Sync",
+        "type": "kept"
+      },
+      {
+        "name": "Viewer Distance",
+        "type": "kept"
+      },
+      {
+        "name": "Lamp X",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Lamp Y",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.71875
+      },
+      {
+        "name": "Lamp Distance",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6348516345024109
+      },
+      {
+        "name": "Lamp Size",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Lamp Length",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6941346526145935
+      },
+      {
+        "name": "Lamp Brightness",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.375
+      },
+      {
+        "name": "Pitch",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.32804998755455017
+      },
+      {
+        "name": "Grating Angle",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Groove Depth",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.32499998807907104
+      },
+      {
+        "name": "Pattern Scale",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Facet Tilt",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.30000001192092896
+      },
+      {
+        "name": "Roughness",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.05000000074505806
+      },
+      {
+        "name": "Ink",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6000000238418579
+      },
+      {
+        "name": "Base",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.699999988079071
+      },
+      {
+        "name": "Window X",
+        "type": "kept"
+      },
+      {
+        "name": "Window Y",
+        "type": "kept"
+      },
+      {
+        "name": "Window Width",
+        "type": "kept"
+      },
+      {
+        "name": "Window Height",
+        "type": "kept"
+      },
+      {
+        "name": "Corner",
+        "type": "kept"
+      },
+      {
+        "name": "Softness",
+        "type": "kept"
+      },
+      {
+        "name": "Threshold",
+        "type": "kept"
+      },
+      {
+        "name": "Mix",
+        "type": "kept"
+      }
+    ]
+  }
+}

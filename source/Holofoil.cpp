@@ -1,5 +1,7 @@
 #include "Holofoil.h"
 
+#include "ArenaPresets.h"
+
 #include "Diag.h"
 #include "GLState.h"
 
@@ -72,6 +74,18 @@ static_assert( PT_COUNT - PT_ABOUT_FIRST == stoatworks::about::kParamCount,
                "the About run no longer matches StoatworksAbout.h" );
 
 //---------------------------------------------------------------------------
+namespace
+{
+// The preset installer logs once, from the first constructor in Resolume, which
+// can come before InitGL has opened the log: open it here (idempotent, and
+// mkdir(2) rather than a shell) rather than lose the line.
+void presetLog( const std::string& message )
+{
+	holofoil::diag::init();
+	holofoil::diag::info( message );
+}
+} // namespace
+
 HolofoilPlugin::HolofoilPlugin()
 {
 	SetMinInputs( 1 );
@@ -114,11 +128,19 @@ HolofoilPlugin::HolofoilPlugin()
 	}
 	for( FFUInt32 i = PT_ABOUT_FIRST; i < PT_COUNT; ++i )
 		SetParamGroup( i, "About" );
+
+	// Resolume's own preset menu: write the bundled presets into its preset
+	// folder before Arena reads it. Once per process; nothing outside Resolume.
+	stoatworks::arena_presets::installBundled( &presetLog );
 }
 
 //---------------------------------------------------------------------------
 FFResult HolofoilPlugin::InitGL( const FFGLViewportStruct* vp )
 {
+	//The host's GL state, given back: the quad's scoped bindings reset its
+	//vertex array and array buffer to 0. See GLState.h.
+	ScopedGLState restore;
+
 	diag::init();
 	diag::info( std::string( "GL vendor=" ) + glStringOrUnknown( GL_VENDOR ) + " renderer=" + glStringOrUnknown( GL_RENDERER )
 	            + " version=" + glStringOrUnknown( GL_VERSION ) );
@@ -356,15 +378,18 @@ FFResult HolofoilPlugin::ProcessOpenGL( ProcessOpenGLStruct* pgl )
 		foilShader.Set( "MixAmount", static_cast< float >( clamp01( params[ PT_MIX ] ) ) );
 		foilShader.Set( "Hooks", hooks );
 		quad.Draw();
-		unbindTextureUnits( 2 );
-		glActiveTexture( GL_TEXTURE0 );
 	}
+	//The host's textures on units 0 and 1, its program and its active unit
+	//are put back by `restore`.
 	return FF_SUCCESS;
 }
 
 //---------------------------------------------------------------------------
 FFResult HolofoilPlugin::DeInitGL()
 {
+	//Given back on unload as on load. See GLState.h.
+	ScopedGLState restore;
+
 	tableShader.FreeGLResources();
 	foilShader.FreeGLResources();
 	quad.Release();

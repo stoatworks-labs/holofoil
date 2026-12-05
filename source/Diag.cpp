@@ -7,6 +7,8 @@
 
 #if defined( _WIN32 )
 	#include <windows.h>
+#else
+	#include <sys/stat.h>
 #endif
 
 namespace holofoil::diag
@@ -67,8 +69,17 @@ void createDirectories( const std::string& path )
 	}
 	CreateDirectoryA( path.c_str(), nullptr );
 #else
-	std::string command = "mkdir -p '" + path + "'";
-	(void)std::system( command.c_str() );
+	//mkdir(2) per component, not `std::system( "mkdir -p '...'" )`: a shell
+	//costs milliseconds and a fork inside the host, and a quote in $HOME (or
+	//in HOLOFOIL_LOG_DIR) broke the command, so the log was never written.
+	std::string partial;
+	for( size_t i = 0; i < path.size(); ++i )
+	{
+		partial += path[ i ];
+		if( path[ i ] == '/' && partial.size() > 1 )
+			(void)::mkdir( partial.c_str(), 0755 );
+	}
+	(void)::mkdir( path.c_str(), 0755 );
 #endif
 }
 

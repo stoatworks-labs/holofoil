@@ -1,0 +1,167 @@
+{
+  "SW Holofoil": {
+    "kind": "effect",
+    "uid": "HF01",
+    "keep": [
+      "Tilt X",
+      "Tilt Y",
+      "Motion Sync",
+      "Viewer Distance",
+      "Window X",
+      "Window Y",
+      "Window Width",
+      "Window Height",
+      "Corner",
+      "Softness",
+      "Threshold",
+      "Mix",
+      "Opacity"
+    ],
+    "presets": [
+      {
+        "name": "Reverse Holo",
+        "params": {
+          "Lamp X": 0.5,
+          "Lamp Y": 0.71875,
+          "Lamp Distance": 0.6349,
+          "Ink": 0.6,
+          "Base": 0.7,
+          "Pattern Scale": 0.5,
+          "Grating Angle": 0.5,
+          "Lamp Size": 0.5,
+          "Lamp Length": 0.6941,
+          "Lamp Brightness": 0.375,
+          "Pitch": 0.328,
+          "Foil Area": "Around Art",
+          "Pattern": "Rainbow",
+          "Motion": "Tip",
+          "Motion Depth": 0.3,
+          "Motion Rate": 0.4346,
+          "Groove Depth": 0.325,
+          "Facet Tilt": 0.3,
+          "Roughness": 0.05
+        }
+      },
+      {
+        "name": "Full Sparkle",
+        "params": {
+          "Lamp X": 0.5,
+          "Lamp Y": 0.71875,
+          "Lamp Distance": 0.6349,
+          "Ink": 0.6,
+          "Base": 0.7,
+          "Pattern Scale": 0.5,
+          "Grating Angle": 0.5,
+          "Lamp Size": 0.5,
+          "Lamp Length": 0.6941,
+          "Lamp Brightness": 0.375,
+          "Pitch": 0.328,
+          "Foil Area": "Whole Card",
+          "Pattern": "Sparkle",
+          "Motion": "Circle",
+          "Motion Depth": 0.25,
+          "Motion Rate": 0.4767,
+          "Groove Depth": 0.375,
+          "Facet Tilt": 0.6,
+          "Roughness": 0.2
+        }
+      },
+      {
+        "name": "Cracked Ice",
+        "params": {
+          "Lamp X": 0.5,
+          "Lamp Y": 0.71875,
+          "Lamp Distance": 0.6349,
+          "Ink": 0.6,
+          "Base": 0.7,
+          "Pattern Scale": 0.5,
+          "Grating Angle": 0.5,
+          "Lamp Size": 0.5,
+          "Lamp Length": 0.6941,
+          "Lamp Brightness": 0.375,
+          "Pitch": 0.328,
+          "Foil Area": "Art Window",
+          "Pattern": "Cracked Ice",
+          "Motion": "Swing",
+          "Motion Depth": 0.375,
+          "Motion Rate": 0.4346,
+          "Groove Depth": 0.325,
+          "Facet Tilt": 0.4,
+          "Roughness": 0.05
+        }
+      },
+      {
+        "name": "Square Crosshatch",
+        "params": {
+          "Lamp X": 0.5,
+          "Lamp Y": 0.71875,
+          "Lamp Distance": 0.6349,
+          "Ink": 0.6,
+          "Base": 0.7,
+          "Pattern Scale": 0.5,
+          "Grating Angle": 0.25,
+          "Lamp Size": 0.5,
+          "Lamp Length": 0.6941,
+          "Lamp Brightness": 0.375,
+          "Pitch": 0.328,
+          "Foil Area": "Whole Card",
+          "Pattern": "Crosshatch",
+          "Motion": "Tip",
+          "Motion Depth": 0.3,
+          "Motion Rate": 0.4346,
+          "Groove Depth": 0.325,
+          "Facet Tilt": 0.3,
+          "Roughness": 0.05
+        }
+      },
+      {
+        "name": "Cold Foil",
+        "params": {
+          "Lamp X": 0.5,
+          "Lamp Y": 0.71875,
+          "Lamp Distance": 0.6349,
+          "Ink": 0.6,
+          "Base": 0.7,
+          "Pattern Scale": 0.5,
+          "Grating Angle": 0.5,
+          "Lamp Size": 0.5,
+          "Lamp Length": 0.6941,
+          "Lamp Brightness": 0.375,
+          "Pitch": 0.328,
+          "Foil Area": "Bright Ink",
+          "Pattern": "Rainbow",
+          "Motion": "Lamp Orbit",
+          "Motion Depth": 0.5,
+          "Motion Rate": 0.3803,
+          "Groove Depth": 0.15,
+          "Facet Tilt": 0.3,
+          "Roughness": 0.1
+        }
+      },
+      {
+        "name": "Cosmos Orbit",
+        "params": {
+          "Lamp X": 0.5,
+          "Lamp Y": 0.71875,
+          "Lamp Distance": 0.6349,
+          "Ink": 0.6,
+          "Base": 0.7,
+          "Pattern Scale": 0.5,
+          "Grating Angle": 0.5,
+          "Lamp Size": 0.6505,
+          "Lamp Length": 0.4628,
+          "Lamp Brightness": 0.5,
+          "Pitch": 0.4886,
+          "Foil Area": "Art Window",
+          "Pattern": "Cosmos",
+          "Motion": "Lamp Orbit",
+          "Motion Depth": 0.5,
+          "Motion Rate": 0.4767,
+          "Groove Depth": 0.375,
+          "Facet Tilt": 0.3,
+          "Roughness": 0.05
+        }
+      }
+    ]
+  }
+}

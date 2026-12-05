@@ -33,6 +33,7 @@ const int kHookHardReverse    = 512;
 const int kHookShowGrating    = 1024;
 const int kHookShowWeights    = 2048;
 const int kHookPlainAdd       = 4096;
+const int kHookStraightAlpha  = 8192;
 
 const int kTableColumns  = 2048;
 const float kLambdaScale = 600.0;
@@ -515,8 +516,16 @@ void main()
 		return;
 	}
 
-	vec3 light = toLinear( src.rgb );
-	float m    = areaOf( px, src, light ) * MixAmount;
+	//An effect's input is premultiplied, and so is what it hands back. The
+	//print and the foil are worked on the straight colour and premultiplied
+	//again by the clip's own alpha: a keyed clip keeps its key, and where the
+	//clip is transparent there is no card to carry foil. An opaque pixel is
+	//never divided or multiplied, not even by 1, so an opaque clip comes out
+	//as it always has whatever a compiler makes of the arithmetic.
+	bool straightIn = ( Hooks & kHookStraightAlpha ) != 0 || src.a >= 1.0;
+	vec3 colour     = straightIn ? src.rgb : ( src.a > 0.0 ? src.rgb / src.a : vec3( 0.0 ) );
+	vec3 light      = toLinear( colour );
+	float m         = areaOf( px, vec4( colour, src.a ), light ) * MixAmount;
 	if( m <= 0.0 && ( Hooks & kHookRoundTrip ) == 0 )
 	{
 		fragColor = src;
@@ -531,6 +540,6 @@ void main()
 	if( ( Hooks & kHookPlainAdd ) != 0 )
 		foil = light + sheen;
 	vec3 lit   = m >= 1.0 ? foil : mix( light, foil, m );
-	fragColor  = vec4( toCode( lit ), src.a );
+	fragColor  = vec4( straightIn ? toCode( lit ) : toCode( lit ) * src.a, src.a );
 }
 `;

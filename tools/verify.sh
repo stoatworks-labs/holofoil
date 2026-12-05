@@ -165,9 +165,12 @@ fi
 step "Checks (this Mac's GPU, 630x882 and 320x180)"
 #---------------------------------------------------------------------------
 # Every claim the spec makes, in the order the spec makes them. motion, cues,
-# names and controls need no GL context and run once.
-CHECKS="grating mirror groove lamp patterns complement window luma ink passthrough smooth clock state"
-for check in $CHECKS motion cues names controls; do
+# names and controls need no GL context and run once; construct times the
+# first constructor and the first log line of a fresh process, so it runs once
+# too. glstate, alpha and redraw are the host facts: the GL state a host keeps
+# bound, a keyed (premultiplied) clip, and each instant drawn several times.
+CHECKS="grating mirror groove lamp patterns complement window luma ink passthrough smooth clock state glstate alpha redraw"
+for check in $CHECKS construct motion cues names controls; do
 	if out=$( "$HFTEST" --$check 2>&1 ); then
 		printf '   ok   hftest --%s: %s checks\n' "$check" "$( printf '%s\n' "$out" | grep -c '^  ok' )"
 	else
@@ -220,6 +223,15 @@ status=0
 got=$( wc -c < "$out" | tr -d ' ' )
 [[ "$status" -eq 0 && "$got" == "$(( frame * 3 ))" ]] || fail "--film 3 gave $got bytes, exit $status"
 echo "ok   --film 3 is exactly 3 frames, clean exit"
+# Resolume draws each instant two or more times (preview, output, thumbnails)
+# with the same host time: the moving card drawn three times a frame must be
+# the take drawn once, byte for byte.
+once=$( mktemp ); thrice=$( mktemp )
+"$HFTEST" --film 40 --size 64x36 --set "Motion=Circle" --set "Motion Rate=0.8" > "$once" 2>/dev/null || fail "--film 40 (once)"
+"$HFTEST" --film 40 --size 64x36 --set "Motion=Circle" --set "Motion Rate=0.8" --repeat 3 > "$thrice" 2>/dev/null || fail "--film 40 --repeat 3"
+cmp -s "$once" "$thrice" || fail "--film drawn three times an instant differs from drawn once"
+rm -f "$once" "$thrice"
+echo "ok   --film 40 with every instant drawn three times (--repeat 3) is byte for byte the take drawn once"
 # Read from a file, not a pipe: a writer killed by SIGPIPE would fail the
 # pipeline whatever hftest did, and the refusal would pass for the wrong reason.
 printf '0 No Such Control 0.5\n' > "$cues"
@@ -266,6 +278,22 @@ step "Dead controls"
 #---------------------------------------------------------------------------
 # The only thing that catches a uniform whose name does not match the C++.
 python3 tools/sweep.py --build "$BUILD" || fail "a dead control"
+
+#---------------------------------------------------------------------------
+# Arena presets: the XML compiled into the plugin (presets/arena/**.xml) must be
+# what presets/arena.json says, built by the fleet kit in
+# stoatworks-backend/resolume-presets. The kit lives outside this repo, so a
+# machine without the backend checkout skips the check.
+#---------------------------------------------------------------------------
+step "Arena presets"
+KIT="${ARENA_PRESETS_KIT:-$HOME/Projects/infrastructure/stoatworks-backend/resolume-presets/arena_presets.py}"
+if [[ ! -f "$KIT" ]]; then
+	printf '   skipped: no kit at %s -- presets/arena/**.xml is UNCHECKED\n' "$KIT"
+elif python3 "$KIT" build . --check >/dev/null 2>&1; then
+	printf '   ok   presets/arena/**.xml agrees with presets/arena.json\n'
+else
+	fail "presets/arena/**.xml is stale: run $KIT build ."
+fi
 
 #---------------------------------------------------------------------------
 step "Cost"

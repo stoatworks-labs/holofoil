@@ -14,14 +14,38 @@ namespace holofoil
     that makes the *next* effect in the chain look broken, which is where the
     bug report will come from.
 
-    `ScopedGLState` is the only addition. The renderer has several early
+    It is now the fleet's `HostGLState` in all but name: the program,
+    the blend equation, the draw and read framebuffers, the pixel unpack
+    buffer and alignment and the textures on the two units the passes use are
+    put back too, and it wraps InitGL and DeInitGL as well as ProcessOpenGL.
+    Every `ffglex::Scoped*` helper resets to 0 on exit rather than restoring,
+    so before it each draw left the host no program and no texture on units 0
+    and 1 (and none on whichever unit the host had active, the frame the
+    colour table was allocated), and InitGL's quad left no vertex array and no
+    array buffer. A host's pixel unpack buffer turned the colour table's
+    allocation from a null pointer into a read from that buffer, which failed,
+    and the plugin drew nothing. All measured by `hftest --glstate`.
+
+    `ScopedGLState` is the other addition. The renderer has several early
     returns -- a buffer that would not allocate, a shader that did not compile,
     a sample count of one -- and every one of them has to put the state back.
     Doing that by hand at each `return` is how one of them ends up missing it.
 */
 struct SavedGLState
 {
+	/// The units the passes bind: the clip and the colour table. Capture
+	/// leaves unit 0 active, so the scoped bindings inside work there too.
+	static constexpr int kUnits = 2;
+
 	GLint viewport[ 4 ];
+	GLint program;
+	GLint blendEquationRGB;
+	GLint blendEquationAlpha;
+	GLint drawFramebuffer;
+	GLint readFramebuffer;
+	GLint unpackBuffer;
+	GLint unpackAlignment;
+	GLint textures[ kUnits ];
 	GLboolean blend;
 	GLint blendSrcRGB;
 	GLint blendDstRGB;
@@ -62,6 +86,19 @@ struct SavedGLState
 		glGetIntegerv( GL_VERTEX_ARRAY_BINDING, &vertexArray );
 		glGetIntegerv( GL_ARRAY_BUFFER_BINDING, &arrayBuffer );
 		glGetIntegerv( GL_ACTIVE_TEXTURE, &activeTexture );
+		glGetIntegerv( GL_CURRENT_PROGRAM, &program );
+		glGetIntegerv( GL_BLEND_EQUATION_RGB, &blendEquationRGB );
+		glGetIntegerv( GL_BLEND_EQUATION_ALPHA, &blendEquationAlpha );
+		glGetIntegerv( GL_DRAW_FRAMEBUFFER_BINDING, &drawFramebuffer );
+		glGetIntegerv( GL_READ_FRAMEBUFFER_BINDING, &readFramebuffer );
+		glGetIntegerv( GL_PIXEL_UNPACK_BUFFER_BINDING, &unpackBuffer );
+		glGetIntegerv( GL_UNPACK_ALIGNMENT, &unpackAlignment );
+		for( int unit = 0; unit < kUnits; ++unit )
+		{
+			glActiveTexture( static_cast< GLenum >( GL_TEXTURE0 + unit ) );
+			glGetIntegerv( GL_TEXTURE_BINDING_2D, &textures[ unit ] );
+		}
+		glActiveTexture( GL_TEXTURE0 );
 		//The count pass turns colour writes off; a host that found them off
 		//would draw nothing after us.
 		glGetBooleanv( GL_COLOR_WRITEMASK, colourMask );
@@ -69,6 +106,17 @@ struct SavedGLState
 
 	void Restore() const
 	{
+		for( int unit = kUnits - 1; unit >= 0; --unit )
+		{
+			glActiveTexture( static_cast< GLenum >( GL_TEXTURE0 + unit ) );
+			glBindTexture( GL_TEXTURE_2D, static_cast< GLuint >( textures[ unit ] ) );
+		}
+		glUseProgram( static_cast< GLuint >( program ) );
+		glBindFramebuffer( GL_DRAW_FRAMEBUFFER, static_cast< GLuint >( drawFramebuffer ) );
+		glBindFramebuffer( GL_READ_FRAMEBUFFER, static_cast< GLuint >( readFramebuffer ) );
+		glBindBuffer( GL_PIXEL_UNPACK_BUFFER, static_cast< GLuint >( unpackBuffer ) );
+		glPixelStorei( GL_UNPACK_ALIGNMENT, unpackAlignment );
+		glBlendEquationSeparate( static_cast< GLenum >( blendEquationRGB ), static_cast< GLenum >( blendEquationAlpha ) );
 		glViewport( viewport[ 0 ], viewport[ 1 ], viewport[ 2 ], viewport[ 3 ] );
 		glClearColor( clearColour[ 0 ], clearColour[ 1 ], clearColour[ 2 ], clearColour[ 3 ] );
 		if( depthTest )
@@ -106,6 +154,11 @@ struct ScopedGLState
 		glDisable( GL_DEPTH_TEST );
 		glDisable( GL_CULL_FACE );
 		glDisable( GL_SCISSOR_TEST );
+		//The colour table is allocated with glTexImage2D from a null
+		//pointer: with a host's unpack buffer bound that is an offset into
+		//it.
+		glBindBuffer( GL_PIXEL_UNPACK_BUFFER, 0 );
+		glPixelStorei( GL_UNPACK_ALIGNMENT, 4 );
 	}
 	~ScopedGLState()
 	{

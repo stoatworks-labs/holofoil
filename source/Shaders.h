@@ -80,7 +80,8 @@ enum Hook : int
 	kHookHardReverse    = 1 << 9, ///< Around Art from an unsmoothed window: not the complement at the edge
 	kHookShowGrating    = 1 << 10,///< the picture is (g.x, g.y, slope.x, slope.y): the pattern read out
 	kHookShowWeights    = 1 << 11,///< the picture is (w1, w2, pitch factor, 0)
-	kHookPlainAdd       = 1 << 12 ///< the foil's light added over the print, the ink filtering nothing
+	kHookPlainAdd       = 1 << 12,///< the foil's light added over the print, the ink filtering nothing
+	kHookStraightAlpha  = 1 << 13 ///< the premultiplied input read as straight colour, the result not premultiplied
 };
 
 } // namespace holofoil::shaders
