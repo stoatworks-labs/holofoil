@@ -24,15 +24,15 @@ The [project page](https://stoatworks-labs.com/software/holofoil/) has the downl
 
 ## Download
 
-**[v0.1.0](https://github.com/stoatworks-labs/holofoil/releases/tag/v0.1.0)** — prebuilt for macOS and Windows. Pick your platform:
+**[v0.1.1](https://github.com/stoatworks-labs/holofoil/releases/tag/v0.1.1)** — prebuilt for macOS and Windows. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Universal (Apple Silicon + Intel) · .dmg disk image | [`holofoil-0.1.0-macos-universal.dmg`](https://github.com/stoatworks-labs/holofoil/releases/download/v0.1.0/holofoil-0.1.0-macos-universal.dmg) | 224 KB |
-| Universal (Apple Silicon + Intel) · .zip archive | [`holofoil-macos-universal.zip`](https://github.com/stoatworks-labs/holofoil/releases/latest/download/holofoil-macos-universal.zip) | 186 KB |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`holofoil-0.1.1-macos-universal.dmg`](https://github.com/stoatworks-labs/holofoil/releases/download/v0.1.1/holofoil-0.1.1-macos-universal.dmg) | 271 KB |
+| Universal (Apple Silicon + Intel) · .zip archive | [`holofoil-macos-universal.zip`](https://github.com/stoatworks-labs/holofoil/releases/latest/download/holofoil-macos-universal.zip) | 224 KB |
 
 </details>
 
@@ -41,8 +41,8 @@ The [project page](https://stoatworks-labs.com/software/holofoil/) has the downl
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 · .exe installer | [`holofoil-0.1.0-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/holofoil/releases/download/v0.1.0/holofoil-0.1.0-windows-x86_64-setup.exe) | 227 KB |
-| x64 · .zip archive | [`holofoil-windows-x86_64.zip`](https://github.com/stoatworks-labs/holofoil/releases/latest/download/holofoil-windows-x86_64.zip) | 119 KB |
+| x64 · .exe installer | [`holofoil-0.1.1-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/holofoil/releases/download/v0.1.1/holofoil-0.1.1-windows-x86_64-setup.exe) | 272 KB |
+| x64 · .zip archive | [`holofoil-windows-x86_64.zip`](https://github.com/stoatworks-labs/holofoil/releases/latest/download/holofoil-windows-x86_64.zip) | 146 KB |
 
 </details>
 
