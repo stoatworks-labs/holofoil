@@ -4,9 +4,9 @@
 >
 > - **Colour:** every pixel's light matches a wavelength-by-wavelength sum of the grating equation through the CIE colour matching functions, within 0.18 % of the brightest. Its dominant wavelength is the grating's, within 0.83 of a bound derived for it.
 > - **Areas and passthrough:** a reverse holo is the exact complement of a holo. At zero Mix the clip comes through bit for bit.
-> - **The checks can fail:** 17 negative controls and 29 one-character mutants show it.
+> - **The checks can fail:** 18 negative controls and 29 one-character mutants show it.
 >
-> On Windows it has been loaded into **Resolume Arena 7.27.1**, and every control that can act on a still picture changed Arena's picture. It has **never been loaded into Resolume on macOS**. Full details are under [Status](#status).
+> On macOS, **Resolume Arena 7.29** has loaded it and, through Arena's REST API, listed and recalled every preset in its own menu and drawn each as a still; nobody has watched it move there. On Windows v0.1.0 was loaded into **Resolume Arena 7.27.1**, and every control that can act on a still picture changed Arena's picture; v0.1.1 on Windows: WINDOWS_PENDING. Full details are under [Status](#status).
 
 Trading-card foil, as an FFGL effect for [Resolume](https://resolume.com) Arena and Avenue. Put the foil in the art window (a holo), around it (a reverse holo) or over the whole card. Emboss it plain, crosshatched, with discs, in shards or as glitter. Then tip the card under a lamp. The colour comes from a diffraction grating: each wavelength leaves the foil at its own angle, so the rainbow sweeps as the card moves.
 
@@ -91,6 +91,25 @@ The pattern sets the grating region by region: its direction, its pitch and the 
 
 Rainbow foil and cold foil differ mainly in Groove Depth. Around 130–160 nm most of the light goes into the colours; below about 80 nm most of it stays in the mirror.
 
+## Presets in Resolume's preset menu
+
+From v0.1.1 Resolume's own preset menu (the dropdown at the top of the effect's panel) has six. Holofoil has no Preset control of its own, so these are Arena-only:
+
+- **Reverse Holo**: Around Art, Rainbow, tipping 12° every 5 s. The default foil and lamp, round the art window.
+- **Full Sparkle**: Whole Card, Sparkle, Circle at 10° every 4 s, Facet Tilt 12°, Roughness 2° and Groove Depth 150 nm: glitter over the whole card.
+- **Cracked Ice**: Art Window, Cracked Ice, Swing at 15° every 5 s, Facet Tilt 8°.
+- **Square Crosshatch**: Whole Card, Crosshatch, Grating Angle 45°, tipping 12° every 5 s.
+- **Cold Foil**: Bright Ink, Rainbow, Lamp Orbit at 20° every 6.7 s, Groove Depth 60 nm and Roughness 1°: mostly mirror, on the light parts of the print.
+- **Cosmos Orbit**: Art Window, Cosmos, Lamp Orbit at 20° every 4 s, under a larger, brighter lamp (4° across, 4 times as long, Brightness 2) on a 1200 nm grating, Groove Depth 150 nm.
+
+The rates are cycles a second with Motion Sync on Free; on Beat or Bar they count beats or bars. Every preset sets the whole look (the area, pattern, motion, lamp, foil and print), so switching from one to another never keeps half of the last. They leave alone the way you hold the card (Tilt X and Tilt Y), Motion Sync, Viewer Distance, the art window (Window X, Window Y, Window Width, Window Height, Corner and Softness), Threshold, Mix and Arena's own Opacity. Threshold depends on the clip's print levels, so set it per clip; it matters for Cold Foil, whose Bright Ink area keys on it.
+
+There's nothing to install. The first time Arena or Avenue loads Holofoil, it writes them into `Documents/Resolume Arena/Presets/Video Effects/SW Holofoil/` (Avenue's own folder in Avenue) before Resolume reads that folder. Holofoil only replaces a preset it wrote and you haven't changed: edit one and yours stays, delete one and it stays gone. Delete the folder to get them all back, or set `STOATWORKS_ARENA_PRESETS=off` to stop it writing anything.
+
+## Keyed clips
+
+From v0.1.1 a keyed or transparent clip keeps its transparency through Holofoil. Before, the foil glowed across the transparent areas (with Whole Card, a rectangle of rainbow light over the layers below) and half-transparent edges came out too bright. A clip with no transparency renders exactly as before.
+
 ## Controls
 
 - **Finish**
@@ -135,7 +154,13 @@ The defaults:
 
 ## Status
 
-**v0.1.0** (2026-11-02), public at [github.com/stoatworks-labs/holofoil](https://github.com/stoatworks-labs/holofoil). CI builds it for macOS and Windows on every push.
+**v0.1.1**, public at [github.com/stoatworks-labs/holofoil](https://github.com/stoatworks-labs/holofoil) since v0.1.0 (2026-11-02). CI builds it for macOS and Windows on every push.
+
+v0.1.1 adds the six presets in Resolume's own menu and fixes three things:
+
+- **Keyed clips keep their transparency** (above).
+- **Resolume's OpenGL state is given back** when Holofoil loads, draws and unloads. Before, it could leave Resolume, or the next effect, without the program and textures it had bound, and if the host had a pixel upload buffer bound, Holofoil drew nothing at all.
+- **The log is written even when the home folder's name contains a quote**, and loading no longer starts a shell to make the log folder. Inside Resolume the first instance also writes the bundled presets (above).
 
 ### Measured offline, on macOS
 
@@ -158,16 +183,28 @@ The harness's reference never uses the plugin's table, its spectral lines or its
 | `--smooth` | Halving Tilt's step halves the largest frame-to-frame change (ratio **1.95**). |
 | `--clock` | A host clock 499,217,238 ms in renders the same take as one starting at 0 s, in Free, Beat and Bar. |
 | `--state` | The host's GL state comes back in all six areas, across a resize and a rebuild of the colour table. |
+| `--glstate` | A host with its own program, vertex array, buffers, textures on units 0–3, blending, depth, cull, scissor and alignments, with and without a pixel unpack buffer bound, gets all of it back from InitGL, every draw (the colour table built and rebuilt among them) and DeInitGL: **24** of 24, 0 items changed. v0.1.0 changed up to 4 items a step, and with an unpack buffer bound every draw failed. |
+| `--alpha` | A keyed, premultiplied clip in four areas and patterns: **0** transparent pixels lit, a part-transparent pixel exactly its alpha times the opaque one (bound 1e-6), opaque pixels and alpha unmoved. v0.1.0 lit every transparent pixel with Whole Card. An opaque clip renders byte for byte as v0.1.0 did. |
+| `--redraw` | Each instant drawn three times at one host time, as Resolume draws preview, output and thumbnails, renders the take drawn once, **byte for byte**, in seconds and on a millisecond clock. |
+| `--construct` | The first constructor takes microseconds (14 µs, bound 1 ms) and makes no log folder; InitGL makes it under a path with a quote and a space in it. |
 | `--motion`, `--controls`, `--cues`, `--names` | No GL needed: the motion's phase and shapes, every slider's ends and middle against the numbers above, cue sheets, and 36 parameter names. |
-| `--negative` | **17** deliberately wrong models, **17** caught. |
+| `--negative` | **18** deliberately wrong models, **18** caught. |
 | `tools/mutate.sh` | **29** one-character mutants (21 in the GLSL), **29** caught. |
 | `tools/sweep.py` | All **31** controls change the picture. |
+| `--film 40 --repeat 3` | The moving card with every instant drawn three times is byte for byte the take drawn once. |
 | shaders | All 3 compile through `glslc`, not only through Apple's driver. |
+| Arena presets | `presets/arena/**.xml`, compiled into the plugin, agrees with `presets/arena.json`. |
 | the bundle | Universal (`x86_64 arm64`), exports `plugMain` and ad-hoc signs. `oxbow`, a stand-in host, reads `SW Holofoil` / `HF01` / `effect` with 36 parameters and renders 120 frames through `plugMain`. |
+
+### In Resolume, on macOS
+
+**Resolume Arena 7.29** on this Mac has loaded v0.1.1. Through Arena's REST API, every preset in its own menu was listed and recalled exactly, and each was drawn there as a still on a test picture. That is all: nobody has watched it moving in Arena, timed it there or used it in a show.
 
 ### In Resolume, on Windows
 
-The fleet's Arena gate ran the release workflow's own Windows build in **Resolume Arena 7.27.1** on win-lab, a test machine with no GPU (Mesa's software renderer), twice. Both runs: **9 passed, 0 failed, 1 skipped**.
+v0.1.1 on Windows: WINDOWS_PENDING.
+
+For v0.1.0, the fleet's Arena gate ran the release workflow's own Windows build in **Resolume Arena 7.27.1** on win-lab, a test machine with no GPU (Mesa's software renderer), twice. Both runs: **9 passed, 0 failed, 1 skipped**.
 
 - The DLL loads, registers as `HF01` (an effect) and appears in Arena's effect list.
 - All 37 parameters Arena shows (its own Opacity and the plugin's 36) match their names, order, types, ranges and defaults. The two names at FFGL's 16-character limit arrive whole.
@@ -187,7 +224,7 @@ At 1080p every pattern is under 0.3 ms, and automating Groove Depth costs 0.57 m
 
 ### Not established
 
-- **Never loaded into Resolume on macOS.** On Windows it has run only on software rendering, against a still picture: nobody has watched Motion Sync follow Arena's transport or timed it on a GPU there.
+- **Resolume has only driven it through its REST API on macOS**, against stills. On Windows it has run only on software rendering, against a still picture. Nobody has watched Motion Sync follow Arena's transport, or timed it in Arena on either.
 - Not yet **seen by eye** beside a real foil card. The measurements show the plugin does what the optics say; they do not show the optics are the right ones for a given card. Finish pitches and groove depths are typical values for embossed holograms, not measured from any trading card.
 - **Patterns are point-sampled.** A crosshatch at its natural scale is about 8 px a period at 720 wide and aliases on smaller rasters. Raise Pattern Scale there.
 - **Light comes from one lamp, with no room around it.** A mostly-mirror foil, such as cold foil, shows nothing away from the lamp's reflection.
@@ -236,11 +273,12 @@ tools/verify.sh
 That runs everything:
 
 - a fresh universal build
-- every check at two rasters and on the software renderer
+- every check at two rasters and on the software renderer, the host checks (GL state, keyed clips, repeated draws, the constructor) among them
 - the negative controls and the mutants
 - the sweep for dead controls
 - the bundle's architecture and plist, and an ad-hoc signature
 - a host's view of the bundle through `oxbow` (set `OXBOW=` to its binary)
+- that the compiled-in Arena presets match `presets/arena.json`
 - the render cost
 
 `CLAUDE.md` lists the checks one by one.

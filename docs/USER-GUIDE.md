@@ -20,7 +20,7 @@ test card with the art frozen, under the default strip lamp, at 360×504. Each r
 each column a tilt. [`tip.mp4`](https://github.com/stoatworks-labs/holofoil/blob/main/docs/tip.mp4)
 shows the default motion on four of them.*
 
-> **Before you rely on this:** it's at **v0.1.0**, the first release, and very early days. Its
+> **Before you rely on this:** it's at **v0.1.1**, and very early days. Its
 > behaviour is measured rather than asserted, by a harness (`hftest`) that drives the plugin's own
 > shader in a headless GL context on one Apple Silicon Mac (macOS 26), at 630×882 and 320×180 and
 > again on Apple's software renderer. Every pixel's light is within 0.18 % of the brightest of a
@@ -28,12 +28,14 @@ shows the default motion on four of them.*
 > and its colour is the wavelength the grating says, within a bound worked out for it. The mirror
 > highlight lands within a thousandth of a pixel of where geometry puts it. A holo and a reverse
 > holo add up to the clip plus a whole-card foil to within four parts in ten million, and at zero
-> Mix the clip comes through bit for bit. Seventeen models that are wrong on purpose and 29
+> Mix the clip comes through bit for bit. Eighteen models that are wrong on purpose and 29
 > one-character changes to the shipped code are all caught, and all 31 controls measurably change
 > the picture.
-> It's **never been loaded into Resolume on macOS**. The one host it has run in on a Mac is the
-> fleet's own test host, `oxbow`, for 120 frames.
-> On Windows it **has been in Resolume**: the release workflow's own build, in Resolume Arena
+> On macOS, **Resolume Arena 7.29** has loaded it and, through Arena's REST API, listed and
+> recalled every preset in its own menu exactly and drawn each as a still on a test picture.
+> Nobody has watched it moving in Arena yet.
+> v0.1.1 on Windows: WINDOWS_PENDING.
+> On Windows v0.1.0 **has been in Resolume**: the release workflow's own build, in Resolume Arena
 > 7.27.1 on a test machine with no GPU (software rendering), twice. It registers, all 36 of its
 > parameters arrive as declared, it renders, Arena's log stays clean, and every control that can act
 > on a still picture changed Arena's picture. The three that set how the card moves over time
@@ -136,6 +138,12 @@ Where the foil is.
 Bright Ink is how cold foil and etched cards are printed, with the foil registered to the light
 parts of the art. Clip Alpha lets you draw the foil area yourself, with a clip that has an alpha
 channel.
+
+Whatever the Foil Area, a keyed or transparent clip keeps its transparency: from v0.1.1 there's
+no foil light where the clip is transparent, and a half-transparent edge gets exactly that share of
+it. (Before, the foil glowed across transparent areas, a rectangle of rainbow light over the layers
+below with Whole Card, and soft edges came out too bright.) A clip with no transparency renders
+exactly as it did.
 
 ### Pattern
 
@@ -293,6 +301,43 @@ A few more:
 
 ---
 
+## Presets in Resolume's preset menu
+
+From v0.1.1 Resolume's own preset menu, the dropdown at the top of the effect's panel, has six.
+Holofoil has no Preset control of its own, so they're only in that menu:
+
+- **Reverse Holo**: Around Art, Rainbow, tipping 12° every 5 seconds. The default foil and lamp,
+  round the art window.
+- **Full Sparkle**: Whole Card, Sparkle, Circle at 10° every 4 seconds, with Facet Tilt 12°,
+  Roughness 2° and Groove Depth 150 nm: glitter over the whole card.
+- **Cracked Ice**: Art Window, Cracked Ice, Swing at 15° every 5 seconds, Facet Tilt 8°.
+- **Square Crosshatch**: Whole Card, Crosshatch with Grating Angle 45°, tipping 12° every 5
+  seconds.
+- **Cold Foil**: Bright Ink, Rainbow, Lamp Orbit at 20° every 6.7 seconds, with Groove Depth
+  60 nm and Roughness 1°: mostly mirror, on the light parts of the print.
+- **Cosmos Orbit**: Art Window, Cosmos, Lamp Orbit at 20° every 4 seconds, under a larger,
+  brighter lamp (4° across, 4 times as long, Lamp Brightness 2) on a coarser 1200 nm grating,
+  Groove Depth 150 nm.
+
+The times are with Motion Sync on Free; on Beat or Bar, Motion Rate counts beats or bars instead.
+
+Each preset sets the whole look, area, pattern, motion, lamp, foil and print, so going from one to
+another never leaves half of the last behind. They leave alone how you're holding the card
+(**Tilt X** and **Tilt Y**), **Motion Sync**, **Viewer Distance**, the art window (**Window X**,
+**Window Y**, **Window Width**, **Window Height**, **Corner** and **Softness**), **Threshold**,
+**Mix** and Arena's own Opacity. Threshold depends on how light your clip's print is, so set it for
+each clip. It matters for **Cold Foil**: its Bright Ink area is wherever the print is lighter than
+Threshold.
+
+There's nothing to install. The first time Arena or Avenue loads Holofoil, it writes them into
+`Documents/Resolume Arena/Presets/Video Effects/SW Holofoil/` (Avenue's own folder in Avenue)
+before Resolume reads that folder, so they're there on the first launch. Holofoil only replaces a
+preset it wrote and you haven't changed: edit one and yours stays, delete one and it stays gone.
+Delete the whole folder to get them all back. Set `STOATWORKS_ARENA_PRESETS=off` to stop it writing
+anything.
+
+---
+
 ## Time and tempo
 
 Motion runs on its own clock or on Resolume's. With Motion Sync on **Beat** or **Bar**, Motion
@@ -345,6 +390,13 @@ found from the clip. A landscape clip puts it across the middle of the frame.
 
 **Clip Alpha covers everything.** The clip has no alpha, so it's opaque everywhere.
 
+**Rainbow light over the layers below a keyed clip.** That was v0.1.0, which lit transparent
+areas. From v0.1.1 it shouldn't happen; if you see it, it's a bug worth reporting, with the host
+and version.
+
+**A preset changed the window or the threshold.** It shouldn't: the presets leave the Area group
+and Threshold alone. They do change the motion, the lamp and the foil.
+
 **The print looks dim.** That's **Base**: the foil replaces some of the paper's white under the
 print. Turn it down, or turn **Ink** down.
 
@@ -361,11 +413,12 @@ print. Turn it down, or turn **Ink** down.
   would show the room. A second large, dim lamp would fix it; there isn't one yet.
 - **The card is flat** and the frame is the card, so the art window is fixed in the frame rather
   than found in the clip.
-- **No presets.** The recipes above are the nearest thing. The
-  [browser demo](https://holofoil-demo.stoatworks-labs.com/) has them in its Presets menu, to try
-  before installing: the plugin's own shaders with every control, but a browser, not Resolume,
-  and it says what it leaves out.
-- **Never loaded into Resolume on macOS**, and not compared against a real foil card.
+- **Six presets, not the whole recipe table.** The
+  [browser demo](https://holofoil-demo.stoatworks-labs.com/) has the recipes in its own Presets
+  menu, to try before installing: the plugin's own shaders with every control, but a browser, not
+  Resolume, and it says what it leaves out.
+- **In Resolume on macOS, only driven through Arena's REST API** and seen as stills, never watched
+  moving; not compared against a real foil card.
 
 ---
 
